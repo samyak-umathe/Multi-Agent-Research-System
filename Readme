@@ -1,0 +1,241 @@
+# Multi-Agent Research System
+
+A powerful AI-powered **Multi-Agent Research System** built using:
+
+- LangChain
+- Groq LLMs
+- Tavily Search
+- BeautifulSoup Web Scraping
+- LCEL Pipelines
+- Multi-Agent Architecture
+
+This project creates specialized AI agents that collaborate together to perform deep research, scrape websites, generate reports, and critique outputs automatically.
+
+---
+
+# Features
+
+- Multi-Agent Workflow
+- Tavily-powered Web Search
+- Website Scraping using BeautifulSoup
+- Research Writer Agent
+- Critic/Reviewer Agent
+- LCEL Pipelines
+- Groq LLM Integration
+- Modular & Scalable Architecture
+- Async-ready Design
+- Production-friendly Structure
+
+---
+
+# Architecture
+
+```text
+                    ┌──────────────────┐
+                    │   User Query     │
+                    └────────┬─────────┘
+                             │
+                             ▼
+                 ┌────────────────────┐
+                 │   Search Agent     │
+                 │ (Tavily Search)    │
+                 └────────┬───────────┘
+                          │
+                          ▼
+                 ┌────────────────────┐
+                 │   Reader Agent     │
+                 │ (BeautifulSoup)    │
+                 └────────┬───────────┘
+                          │
+                          ▼
+                 ┌────────────────────┐
+                 │   Writer Chain     │
+                 │  (Research Report) │
+                 └────────┬───────────┘
+                          │
+                          ▼
+                 ┌────────────────────┐
+                 │   Critic Chain     │
+                 │ (Report Reviewer)  │
+                 └────────────────────┘
+```
+
+---
+
+# Project Structure
+
+```text
+multi_agent_research/
+│
+├── agents/
+│   ├── agents.py
+│
+├── tools/
+│   ├── __init__.py
+│   ├── tavily_tool.py
+│   ├── scraper_tool.py
+│
+├── main.py
+├── requirements.txt
+├── .env
+└── README.md
+```
+
+---
+
+
+# Agents
+
+## 1. Search Agent
+
+Responsible for:
+
+- Searching web using Tavily
+- Gathering URLs
+- Fetching research sources
+
+---
+
+## 2. Reader Agent
+
+Responsible for:
+
+- Scraping websites
+- Extracting clean content
+- Parsing HTML using BeautifulSoup
+
+---
+
+## 3. Writer Chain
+
+Responsible for:
+
+- Creating detailed research reports
+- Structuring findings
+- Summarizing research
+
+---
+
+## 4. Critic Chain
+
+Responsible for:
+
+- Reviewing generated reports
+- Scoring quality
+- Suggesting improvements
+
+---
+
+# Running the Project
+
+```bash
+python main.py
+```
+
+---
+
+# Example Workflow
+
+```python
+topic = "Future of AI Agents"
+
+# Search Phase
+search_agent = build_search_agent()
+
+# Reader Phase
+reader_agent = build_reader_agent()
+
+# Writer Phase
+report = writer_chain.invoke({
+    "topic": topic,
+    "research": gathered_research
+})
+
+# Critic Phase
+review = critic_chain.invoke({
+    "report": report
+})
+```
+
+---
+
+# Example Output
+
+## Research Report
+
+- Introduction
+- Key Findings
+- AI Trends
+- Agentic Workflows
+- Future Applications
+- Conclusion
+- Sources
+
+---
+
+## Critic Review
+
+```text
+Score: 8/10
+
+Strengths:
+- Well structured
+- Good source coverage
+
+Areas to Improve:
+- Add more statistics
+- Improve conclusion depth
+
+One line verdict:
+Strong research report with minor improvements needed.
+```
+
+---
+
+# Future Improvements
+
+- LangGraph Workflow Integration
+- Memory Systems
+- Vector Databases
+- RAG Pipelines
+- Streaming Responses
+- FastAPI Backend
+- Docker Deployment
+- UI Dashboard
+- Autonomous Research Loops
+- Multi-tool Routing
+
+---
+
+# Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| LangChain | Agent Framework |
+| Groq | LLM Provider |
+| Tavily | Web Search |
+| BeautifulSoup | Web Scraping |
+| LCEL | Pipelines |
+| Python | Backend |
+
+---
+
+# Recommended Models
+
+| Model | Usage |
+|---|---|
+| llama3-70b-8192 | Best Overall |
+| mixtral-8x7b-32768 | Long Context |
+| llama3-8b-8192 | Faster Responses |
+
+---
+
+# License
+
+MIT License
+
+---
+
+# Author
+
+Built with LangChain + Groq + Tavily + BeautifulSoup
